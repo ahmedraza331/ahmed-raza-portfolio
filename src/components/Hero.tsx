@@ -11,6 +11,7 @@ export default function Hero() {
   const portraitRef = useRef<HTMLDivElement>(null);
   const portraitFrameRef = useRef<HTMLDivElement>(null);
   const portraitGlowRef = useRef<HTMLDivElement>(null);
+  const ambientRef = useRef<HTMLDivElement>(null);
   const floatingRefs = useRef<HTMLDivElement[]>([]);
 
   const { scrollYProgress } = useScroll({
@@ -25,14 +26,15 @@ export default function Hero() {
     const portrait = portraitRef.current;
     const frame = portraitFrameRef.current;
     const glow = portraitGlowRef.current;
+    const ambient = ambientRef.current;
 
-    if (!section || !portrait || !frame || !glow) return;
+    if (!section || !portrait || !frame || !glow || !ambient) return;
 
     const context = gsap.context(() => {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (reduceMotion) {
-        gsap.set([portrait, frame, glow, ...floatingRefs.current], {
+        gsap.set([portrait, frame, glow, ambient, ...floatingRefs.current], {
           clearProps: 'all',
         });
         return;
@@ -57,6 +59,7 @@ export default function Hero() {
       });
 
       timeline
+        .to(ambient, { y: -70 * intensity, x: 35 * intensity, scale: 1.12, ease: 'none' }, 0)
         .to(portrait, { y: 150 * intensity, ease: 'none' }, 0)
         .to(frame, { y: -65 * intensity, rotate: -3 * intensity, scale: 0.94, ease: 'none' }, 0)
         .to(glow, { y: -110 * intensity, scale: 1.12, opacity: 0.6, ease: 'none' }, 0)
@@ -90,8 +93,11 @@ export default function Hero() {
   };
 
   return (
-    <section id="hero" ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden">
-      <motion.div style={{ opacity: heroOpacity }} className="w-full">
+    <section id="hero" ref={sectionRef} className="hero-studio relative min-h-screen flex items-center overflow-hidden">
+      <div className="hero-studio__wash" aria-hidden="true" />
+      <div ref={ambientRef} className="hero-studio__ambient" aria-hidden="true" />
+      <div className="hero-studio__grain" aria-hidden="true" />
+      <motion.div style={{ opacity: heroOpacity }} className="relative z-10 w-full">
         <div className="max-w-7xl mx-auto px-4 md:px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center pt-24 md:pt-20">
           <motion.div variants={containerVariants} initial="hidden" animate="visible">
             <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2 mb-8">

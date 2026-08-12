@@ -50,6 +50,59 @@
   75% { transform: translate(20px, 40px) scale(1.05); }
 }
 
+@keyframes hero-ambient-drift {
+  0%, 100% { transform: translate3d(-2%, 0, 0) scale(1); opacity: .72; }
+  50% { transform: translate3d(3%, -2%, 0) scale(1.06); opacity: .9; }
+}
+
+.hero-studio {
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 78% 38%, rgba(92, 69, 130, .14), transparent 28rem),
+    linear-gradient(115deg, #070708 0%, #0c0d13 48%, #11101a 100%);
+}
+
+.hero-studio__wash,
+.hero-studio__ambient,
+.hero-studio__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-studio__wash {
+  z-index: -3;
+  background:
+    radial-gradient(ellipse at 72% 50%, rgba(198, 169, 107, .1), transparent 19rem),
+    linear-gradient(180deg, rgba(255,255,255,.025), transparent 42%, rgba(0,0,0,.18));
+}
+
+.hero-studio__ambient {
+  z-index: -2;
+  inset: 10% 18% 18% 48%;
+  border-radius: 999px;
+  background: radial-gradient(ellipse, rgba(133, 102, 183, .26) 0%, rgba(79, 57, 119, .1) 36%, transparent 72%);
+  filter: blur(46px);
+  animation: hero-ambient-drift 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-studio__grain {
+  z-index: -1;
+  opacity: .055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-studio__ambient { animation: none; }
+}
+
+@media (max-width: 767px) {
+  .hero-studio__ambient { inset: 18% 0 25% 25%; filter: blur(34px); opacity: .65; }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
